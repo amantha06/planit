@@ -1,0 +1,195 @@
+# PlanIt Action Items & Setup Requirements
+# ==========================================
+# This file tracks all API keys, services, and setup steps needed
+
+## CURRENT STATUS: ✅ IMPLEMENTATION COMPLETE
+
+## REQUIRED API KEYS / SERVICES
+## =============================
+
+### 1. Supabase (Database & Auth)
+- Status: REQUIRED - ALREADY CONFIGURED
+- Cost: FREE (up to 500MB database, 2GB file storage)
+- Required env vars:
+  - VITE_SUPABASE_URL
+  - VITE_SUPABASE_PUBLISHABLE_KEY (anon key)
+  - SUPABASE_URL (backend)
+  - SUPABASE_KEY (service role key for backend)
+- Setup: https://supabase.com/dashboard
+- Action: ⚠️ Run new migration for trips/feedback tables
+
+### 2. Mapbox (Maps)
+- Status: REQUIRED - ALREADY CONFIGURED
+- Cost: FREE (up to 50,000 map loads/month)
+- Required env vars:
+  - VITE_MAPBOX_TOKEN
+- Setup: https://account.mapbox.com/
+- Action: None needed
+
+### 3. Google Calendar OAuth (Optional)
+- Status: OPTIONAL - Can work without it
+- Cost: FREE
+- Required env vars:
+  - GOOGLE_CLIENT_ID
+  - GOOGLE_CLIENT_SECRET
+  - VITE_GOOGLE_CLIENT_ID
+- Setup: https://console.cloud.google.com/apis/credentials
+- Action: None needed (optional feature)
+
+
+## 🔴 CRITICAL: DATABASE MIGRATION REQUIRED
+## ========================================
+
+Before the app will work correctly, you MUST run this migration:
+
+### Step 1: Open Supabase Dashboard
+Go to: https://supabase.com/dashboard
+
+### Step 2: Open SQL Editor
+Click "SQL Editor" in the left sidebar
+
+### Step 3: Run Migration
+Copy and paste the contents of:
+  plan-your-where/supabase/migrations/009_add_trips_and_feedback.sql
+
+Then click "Run"
+
+### Step 4: Verify
+Check that these tables were created:
+- trips
+- prediction_feedback
+- prediction_approvals
+- network_overlaps (view)
+
+
+## SETUP STEPS CHECKLIST
+## =====================
+
+### Step 1: Database Setup
+[ ] Log into Supabase Dashboard
+[ ] Go to SQL Editor
+[ ] Run migration: supabase/migrations/009_add_trips_and_feedback.sql
+[ ] Verify tables: trips, prediction_feedback, prediction_approvals
+
+### Step 2: Environment Variables
+
+Frontend (.env in plan-your-where/):
+```
+VITE_SUPABASE_URL=https://your-project.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=your-anon-key
+VITE_AI_BACKEND_URL=http://localhost:8000
+VITE_MAPBOX_TOKEN=your-mapbox-token
+```
+
+Backend (ai-backend/.env):
+```
+SUPABASE_URL=https://your-project.supabase.co
+SUPABASE_KEY=your-service-role-key
+PORT=8000
+CORS_ORIGINS=http://localhost:3000,http://localhost:5173
+MODEL_VERSION=2.0
+```
+
+### Step 3: Install Dependencies
+[ ] Frontend: cd plan-your-where && npm install
+[ ] Backend: cd plan-your-where/ai-backend && pip install -r requirements.txt
+
+### Step 4: Run Application
+[ ] Backend: cd ai-backend && python main.py
+[ ] Frontend: npm run dev
+
+
+## CHANGES IMPLEMENTED
+## ===================
+
+### 1. ✅ Narrowed Focus - "Network Overlap" for Travelers
+- Rebranded to focus on travel coordination
+- Primary feature: "Know when your network overlaps"
+- Trip-based coordination as core use case
+- Removed generic location sharing emphasis
+
+### 2. ✅ Opt-In Predictions with Approval Flow
+- Predictions require explicit approval before sharing
+- New prediction_approvals table
+- Review pending predictions in UI
+- Per-prediction sharing controls
+
+### 3. ✅ Human-Readable Confidence Labels
+- Removed misleading percentage confidence
+- New labels: "Confirmed", "Likely", "Possible", "Uncertain"
+- Each label has clear explanation
+- Color-coded markers on map
+
+### 4. ✅ Improved ML Model (v2.0)
+- Added 14 features (up from 8)
+- Calendar event context
+- Recurring pattern detection
+- Travel time estimation
+- Day-of-week patterns
+- Visits-since-location tracking
+
+### 5. ✅ Prediction Feedback Mechanism
+- Users can mark predictions as correct/incorrect
+- Feedback stored in prediction_feedback table
+- Thumbs up/down UI on map popups
+- Helps improve future predictions
+
+### 6. ✅ Enhanced Privacy Controls
+- Time-based sharing restrictions (hours, weekends)
+- Max prediction lookahead setting
+- Per-circle granular controls
+- Approval mode (default: ON)
+- Privacy-first defaults
+
+### 7. ✅ UX Improvements
+- 15-minute time slider granularity (was 1 hour)
+- Confidence-based marker colors
+- Clear pending approvals indicator
+- Better time formatting on slider
+- Network overlap highlighting
+
+### 8. ✅ Trip-Based Sharing
+- New trips table and service
+- Create trips with destination, dates
+- Public vs circles-only sharing
+- Network overlap detection (THE KILLER FEATURE)
+
+
+## API ENDPOINTS ADDED
+## ===================
+
+### Trips
+- POST /trips - Create a trip
+- GET /trips/{user_id} - Get user's trips
+- PUT /trips/{trip_id} - Update a trip
+- DELETE /trips/{trip_id} - Delete a trip
+- GET /trips/{user_id}/overlaps - Get network overlaps ⭐
+
+### Prediction Approvals
+- GET /predictions/{user_id}/pending - Get pending approvals
+- POST /predictions/approve - Approve a prediction
+- POST /predictions/revoke - Revoke approval
+
+### Feedback
+- POST /predictions/feedback - Submit feedback
+- GET /predictions/feedback/{user_id} - Get feedback history
+
+
+## NOTES
+## =====
+
+- All services used are FREE tier
+- No credit card required for any service
+- Backend runs locally (no cloud deployment needed)
+- Supabase free tier is generous (500MB, 50K monthly requests)
+- Model version updated to 2.0
+
+## WHAT'S NEXT (Post-MVP)
+## ======================
+
+1. Push notifications for network overlaps
+2. Email notifications for trip overlaps
+3. Calendar sync improvements
+4. Mobile app (React Native)
+5. Social features (direct messaging)
+6. Smart trip suggestions

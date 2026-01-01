@@ -1,0 +1,459 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 
+ * PlanIt Design System: "Calm Spatial Intelligence"
+ * Inspired by Apple Maps, Linear, Notion, Stripe
+ * 
+ * Philosophy: Calm, neutral, predictive (not authoritative), professional
+ * Primary: Indigo Blue (#2563EB) - trust, reliability, intelligence
+ * Prediction: Teal (#14B8A6) - estimated, modeled, soft future
+ * 
+ * RULE: Never use same color for current and predicted states
+ */
+
+@layer base {
+  :root {
+    /* === BASE NEUTRALS (70-80% of UI) === */
+    --background: 210 40% 98%;        /* #F8FAFC - very light slate */
+    --foreground: 222 47% 11%;        /* #0F172A - deep slate text */
+    
+    --card: 0 0% 100%;                /* #FFFFFF - pure white cards */
+    --card-foreground: 222 47% 11%;
+    
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+    
+    /* === PRIMARY: INDIGO BLUE (Trust + Action) === */
+    --primary: 221 83% 53%;           /* #2563EB - main brand blue */
+    --primary-foreground: 0 0% 100%;
+    
+    /* === SECONDARY SURFACE === */
+    --secondary: 210 40% 96%;         /* #F1F5F9 */
+    --secondary-foreground: 215 25% 27%;
+    
+    /* === MUTED / DISABLED === */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;  /* #64748B */
+    
+    /* === PREDICTION: TEAL (Future / Estimated) === */
+    --accent: 173 80% 40%;            /* #14B8A6 - prediction teal */
+    --accent-foreground: 0 0% 100%;
+    --accent-subtle: 166 76% 89%;     /* #CCFBF1 - light teal */
+    
+    /* === STATUS COLORS === */
+    --success: 142 71% 45%;           /* #22C55E - confirmed/success */
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 50%;            /* #F59E0B - uncertain/amber */
+    --warning-foreground: 0 0% 100%;
+    
+    --destructive: 0 84% 60%;         /* #EF4444 - errors only, use sparingly */
+    --destructive-foreground: 0 0% 100%;
+    
+    /* === BORDERS & INPUTS === */
+    --border: 214 32% 91%;            /* #E2E8F0 */
+    --input: 214 32% 91%;
+    --ring: 221 83% 53%;
+    
+    /* === RADIUS (Soft corners - 12-16px) === */
+    --radius: 0.75rem;                /* 12px - cards */
+    --radius-lg: 1rem;                /* 16px - large cards */
+    --radius-button: 0.625rem;        /* 10px - buttons */
+    
+    /* === SHADOWS (Subtle, not harsh) === */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    
+    /* === TRANSITIONS (Slow, easing - 200-300ms) === */
+    --transition-base: 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+    
+    /* === SIDEBAR === */
+    --sidebar-background: 210 40% 98%;
+    --sidebar-foreground: 222 47% 11%;
+    --sidebar-primary: 221 83% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 40% 96%;
+    --sidebar-accent-foreground: 222 47% 11%;
+    --sidebar-border: 214 32% 91%;
+    --sidebar-ring: 221 83% 53%;
+  }
+
+  .dark {
+    /* === DARK MODE BASE === */
+    --background: 222 47% 11%;        /* #0F172A - deep slate */
+    --foreground: 210 40% 98%;        /* #F8FAFC */
+    
+    --card: 222 41% 12%;              /* #111827 */
+    --card-foreground: 210 40% 98%;
+    
+    --popover: 222 41% 12%;
+    --popover-foreground: 210 40% 98%;
+    
+    --primary: 221 83% 58%;           /* Slightly brighter for dark mode */
+    --primary-foreground: 0 0% 100%;
+    
+    --secondary: 213 27% 16%;         /* #1F2933 */
+    --secondary-foreground: 210 40% 90%;
+    
+    --muted: 213 27% 16%;
+    --muted-foreground: 215 16% 65%;  /* #94A3B8 */
+    
+    --accent: 173 80% 45%;            /* Brighter teal for dark */
+    --accent-foreground: 0 0% 100%;
+    --accent-subtle: 173 80% 20%;
+    
+    --success: 142 71% 50%;
+    --success-foreground: 0 0% 100%;
+    
+    --warning: 38 92% 55%;
+    --warning-foreground: 0 0% 0%;
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    --border: 215 25% 27%;            /* #334155 */
+    --input: 215 25% 27%;
+    --ring: 221 83% 58%;
+    
+    --sidebar-background: 222 41% 12%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 221 83% 58%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 213 27% 16%;
+    --sidebar-accent-foreground: 210 40% 90%;
+    --sidebar-border: 215 25% 27%;
+    --sidebar-ring: 221 83% 58%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Typography Scale */
+  h1 {
+    @apply text-[28px] md:text-[32px] font-semibold tracking-tight;
+  }
+  
+  h2 {
+    @apply text-[20px] md:text-[22px] font-semibold tracking-tight;
+  }
+  
+  h3 {
+    @apply text-[17px] md:text-[18px] font-semibold;
+  }
+  
+  p {
+    @apply text-[15px] md:text-base leading-relaxed;
+  }
+  
+  .text-secondary {
+    @apply text-[13px] md:text-sm text-muted-foreground;
+  }
+  
+  .text-micro {
+    @apply text-[11px] md:text-xs text-muted-foreground uppercase tracking-wide;
+  }
+}
+
+/* === COMPONENT UTILITIES === */
+@layer components {
+  /* Calm card style */
+  .card-calm {
+    @apply bg-card rounded-xl border border-border shadow-sm;
+    transition: box-shadow var(--transition-base), transform var(--transition-base);
+  }
+  
+  .card-calm:hover {
+    @apply shadow-md;
+  }
+  
+  /* Primary button */
+  .btn-primary {
+    @apply bg-primary text-primary-foreground font-medium rounded-[10px] px-4 py-2.5;
+    @apply hover:bg-primary/90 active:scale-[0.98];
+    transition: all var(--transition-base);
+  }
+  
+  /* Prediction/Future state indicator */
+  .prediction-indicator {
+    @apply bg-accent/10 text-accent border border-accent/30 rounded-lg px-2 py-1 text-sm font-medium;
+  }
+  
+  /* Live/Now state indicator */
+  .live-indicator {
+    @apply bg-primary/10 text-primary border border-primary/30 rounded-lg px-2 py-1 text-sm font-medium;
+  }
+  
+  /* Confidence badges */
+  .confidence-high {
+    @apply bg-accent text-white;
+  }
+  
+  .confidence-medium {
+    @apply bg-accent/70 text-white border border-dashed border-accent;
+  }
+  
+  .confidence-low {
+    @apply bg-warning/20 text-warning border border-dotted border-warning;
+  }
+  
+  .confidence-uncertain {
+    @apply bg-muted text-muted-foreground border border-dashed border-muted-foreground/50;
+  }
+  
+  /* Timeline markers */
+  .timeline-now {
+    @apply w-0.5 bg-primary;
+  }
+  
+  .timeline-future {
+    @apply bg-gradient-to-r from-accent/40 to-accent/10;
+  }
+  
+  .timeline-past {
+    @apply bg-muted-foreground/20;
+  }
+}
+
+/* === MAPBOX OVERRIDES (Desaturated, calm) === */
+.mapboxgl-map {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mapboxgl-canvas-container {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.mapboxgl-popup-content {
+  @apply bg-card border border-border rounded-xl shadow-lg p-0 !important;
+  font-family: 'Inter', sans-serif !important;
+}
+
+.mapboxgl-popup-tip {
+  border-top-color: hsl(var(--card)) !important;
+}
+
+.mapboxgl-popup-close-button {
+  @apply text-muted-foreground hover:text-foreground text-lg p-2 !important;
+}
+
+/* === LOCATION MARKERS === */
+.marker-live {
+  @apply w-4 h-4 bg-primary rounded-full border-2 border-white shadow-lg;
+  box-shadow: 0 0 0 4px hsl(221 83% 53% / 0.2);
+}
+
+.marker-predicted {
+  @apply w-4 h-4 bg-accent rounded-full border-2 border-white shadow-md;
+  border-style: dashed;
+}
+
+.marker-predicted-low {
+  @apply w-4 h-4 bg-accent/50 rounded-full border-2 border-white shadow-sm;
+  border-style: dotted;
+}
+
+.marker-historical {
+  @apply w-3 h-3 bg-muted-foreground/40 rounded-full border border-white/50;
+}
+
+.marker-hidden {
+  @apply w-3 h-3 bg-muted-foreground/20 rounded-full border border-dashed border-muted-foreground/40;
+}
+
+/* === ANIMATIONS (Slow, easing - never bouncy) === */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* === SCROLLBAR (Subtle) === */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--secondary));
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground) / 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* === FOCUS STATES (Accessible but calm) === */
+*:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 2px;
+}
+
+/* === SELECTION === */
+::selection {
+  background: hsl(var(--primary) / 0.2);
+  color: hsl(var(--foreground));
+}
+
+/* === MAP MARKER ANIMATIONS === */
+@keyframes marker-appear {
+  0% {
+    transform: scale(0) translateY(20px);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.1) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes marker-pulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 hsl(var(--primary) / 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 0 8px hsl(var(--primary) / 0);
+  }
+}
+
+@keyframes marker-glow {
+  0%, 100% {
+    box-shadow: 0 0 4px 2px hsl(var(--accent) / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 8px 4px hsl(var(--accent) / 0.5);
+  }
+}
+
+@keyframes marker-bob {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-marker-appear {
+  animation: marker-appear 400ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.animate-marker-pulse {
+  animation: marker-pulse 2s ease-in-out infinite;
+}
+
+.animate-marker-glow {
+  animation: marker-glow 2s ease-in-out infinite;
+}
+
+.animate-marker-bob {
+  animation: marker-bob 2s ease-in-out infinite;
+}
+
+/* Smooth marker transitions */
+.marker-transition {
+  transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Live location marker (blue pulsing) */
+.marker-live {
+  position: relative;
+}
+
+.marker-live::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: hsl(var(--primary) / 0.3);
+  animation: marker-pulse 2s ease-in-out infinite;
+}
+
+/* Prediction marker (teal with confidence styles) */
+.marker-prediction-confirmed {
+  border: 2px solid white;
+  box-shadow: 0 2px 8px hsl(var(--accent) / 0.4);
+}
+
+.marker-prediction-likely {
+  border: 2px dashed white;
+  opacity: 0.9;
+}
+
+.marker-prediction-possible {
+  border: 2px dotted white;
+  opacity: 0.7;
+}
+
+.marker-prediction-uncertain {
+  border: 1px dashed hsl(var(--muted-foreground) / 0.5);
+  opacity: 0.5;
+}
+
+/* === DEMO MODE STYLES === */
+.demo-highlight {
+  position: relative;
+}
+
+.demo-highlight::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid hsl(var(--primary));
+  border-radius: inherit;
+  animation: pulse-soft 2s ease-in-out infinite;
+  pointer-events: none;
+}
